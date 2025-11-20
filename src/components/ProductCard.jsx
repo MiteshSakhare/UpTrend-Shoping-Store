@@ -1,10 +1,11 @@
 import React from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useLocation } from 'react-router-dom'
 import { observer } from 'mobx-react-lite'
 import { useCart } from '../store/CartContext'
 
 const ProductCard = observer(({ product }) => {
   const navigate = useNavigate()
+  const location = useLocation()
   const cartStore = useCart()
 
   const handleCardClick = (e) => {
@@ -12,13 +13,15 @@ const ProductCard = observer(({ product }) => {
     if (e.target.closest('.quick-add-btn')) {
       return
     }
-    navigate(`/product/${product.id}/details`)
+    // Pass current location to preserve filters on back navigation
+    navigate(`/product/${product.id}/details`, {
+      state: { from: location.pathname + location.search }
+    })
   }
 
   const handleQuickAdd = (e) => {
     e.stopPropagation()
     cartStore.addItem(product)
-    // Remove focus to prevent blur issue
     e.currentTarget.blur()
   }
 

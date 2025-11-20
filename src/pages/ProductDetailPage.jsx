@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { useParams, useNavigate } from 'react-router-dom'
+import { useParams, useNavigate, useLocation } from 'react-router-dom'
 import { observer } from 'mobx-react-lite'
 import { useCart } from '../store/CartContext'
 import LoadingSpinner from '../components/LoadingSpinner'
@@ -8,6 +8,7 @@ import { fetchProductById } from '../services/api'
 const ProductDetailPage = observer(() => {
   const { id } = useParams()
   const navigate = useNavigate()
+  const location = useLocation()
   const cartStore = useCart()
   const [product, setProduct] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -35,7 +36,12 @@ const ProductDetailPage = observer(() => {
   }
 
   const handleBackToHome = () => {
-    navigate('/')
+    // Navigate back to preserve filters if coming from filtered page
+    if (location.state?.from) {
+      navigate(location.state.from)
+    } else {
+      navigate(-1) // Go back to previous page
+    }
   }
 
   if (loading) {
