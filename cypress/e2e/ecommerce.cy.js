@@ -29,7 +29,7 @@ describe('E-Commerce Application E2E Tests', () => {
   })
 
   it('should quick add product to cart from home page', () => {
-    // Hover and force click (since CSS hover doesn't work in Cypress)
+    
     cy.get('.product-card').first().within(() => {
       cy.get('.quick-add-btn').click({ force: true })
     })
@@ -162,19 +162,19 @@ describe('E-Commerce Application E2E Tests', () => {
   })
 
   it('should maintain filters when navigating back from product detail', () => {
-    // Apply filter
+    
     cy.get('.filter-chip').first().click()
     cy.wait(1000)
     cy.url().should('include', 'categories')
     
-    // Navigate to product detail
+    
     cy.get('.product-card').first().click()
     cy.url().should('match', /\/product\/\d+\/details/)
     
-    // Go back
+    
     cy.go('back')
     
-    // Verify filter is still applied
+    
     cy.url().should('include', 'categories')
     cy.get('.filter-chip.active').should('exist')
   })

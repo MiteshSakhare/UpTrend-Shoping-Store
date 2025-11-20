@@ -8,7 +8,7 @@ const Header = observer(() => {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
-    <header>
+    <header className="sticky-header">
       <nav className="navbar navbar-expand-lg navbar-dark" style={{ backgroundColor: 'var(--primary-color)' }}>
         <div className="container">
           <Link to="/" className="navbar-brand">

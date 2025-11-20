@@ -7,13 +7,13 @@ export const fetchProducts = async (categories = []) => {
       return await response.json()
     }
     
-    // Fetch products for each selected category
+    
     const promises = categories.map(category =>
       fetch(`${BASE_URL}/products/category/${category}`).then(res => res.json())
     )
     
     const results = await Promise.all(promises)
-    // Flatten and remove duplicates
+    
     const allProducts = results.flat()
     const uniqueProducts = Array.from(
       new Map(allProducts.map(item => [item.id, item])).values()
