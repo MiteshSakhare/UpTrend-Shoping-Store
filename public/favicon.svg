@@ -1,0 +1,7 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="64" height="64" rx="12" fill="#2c3e50"/>
+  <path d="M32 12L42 22V38L32 48L22 38V22L32 12Z" fill="#3498db"/>
+  <path d="M32 18L38 24V36L32 42L26 36V24L32 18Z" fill="#ecf0f1"/>
+  <path d="M28 28L32 24L36 28L32 32L28 28Z" fill="#e74c3c"/>
+  <text x="32" y="58" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#3498db" text-anchor="middle">UpTrend</text>
+</svg>
