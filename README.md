@@ -2,6 +2,10 @@
 
 A modern, responsive e-commerce web application built with Vite, React, and Bootstrap. Features product browsing, filtering, detailed product views, and cart management with persistent state.
 
+<img width="1896" height="862" alt="image" src="https://github.com/user-attachments/assets/6ffd05a6-ecd0-466f-a9f0-0215ead54f24" />
+
+## DEPLOYED LINK :-  https://uptrend-shop.netlify.app/
+
 ## Features
 
 - 🛍️ Product listing with category filters
